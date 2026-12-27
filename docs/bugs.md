@@ -16,7 +16,7 @@ updated: 2026-12-27T16:05
 - **Editing a list while it updates can lose one side's changes.** Found in the code. Fix: close the CSV first. A backup is kept either way when the list changes.
 
 - **A song that stays unavailable on Spotify blocks deleting.** Found in the code, and deliberate. The update says so each time. Fix: remove the unavailable song from the playlist.
-- **Marks saved from Excel have not been tried yet.** Untested. Excel can change titles that look like numbers or dates, which would lose that song's mark. Fix: mark a song in Excel, save, update, and check it.
+- **Tested in 0.3.1: marks saved from Excel.** A mark typed in Excel survived a live update and a forced rewrite. Excel can still change titles that look like numbers or dates, which would lose that song's mark. No current title does.
 
 - **A new Python version can bring back the Documents permission prompt.** Seen in testing: the first scheduled run waited until it was allowed. Fix: after reinstalling, trigger one run and click Allow.
 
