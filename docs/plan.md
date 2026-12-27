@@ -22,6 +22,7 @@ Finish and check each phase before starting the next.
 | When a song leaves the playlist | Delete its row, even if marked. Backups keep the old version |
 | Safety | Failproof: a bad run must never damage an existing file |
 | Audio | Out of scope |
+| Playlist names in the repo | Placeholders only (Playlist A, Playlist B). Real names stay in `playlists.toml` |
 
 ## To settle before phase 5
 
