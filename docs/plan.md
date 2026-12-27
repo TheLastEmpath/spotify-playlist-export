@@ -22,5 +22,6 @@ Finish and check each phase before starting the next.
 | When songs change | Update the file. Notify only when a run fails |
 | When a song leaves the playlist | Delete its row, even if marked. Backups keep the old version |
 | Safety | Failproof: a bad run must never damage an existing file |
+| Formats | One running CSV per playlist. PDFs are made only on request |
 | Audio | Out of scope |
 | Playlist names in the repo | Placeholders only (Playlist A, Playlist B). Real names stay in `playlists.toml` |
