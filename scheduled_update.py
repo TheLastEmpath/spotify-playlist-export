@@ -1,6 +1,6 @@
 """The unattended version of update_lists.py, started by the Mac's scheduler.
 
-It never opens a browser. It retries short outages, and shows a notification
+It never opens a browser. It retries short outages, and opens a small window
 only when something needs attention.
 """
 
@@ -15,6 +15,8 @@ import update_lists
 ATTEMPTS = 4
 WAIT_SECONDS = 300  # gives Wi-Fi time to return after the Mac wakes
 
+ALERT_SECONDS = 3 * 24 * 60 * 60
+
 LOGIN_MESSAGE = (
     "Spotify needs your approval again. Delete .cache in the project folder, "
     "then run update_lists.py."
@@ -22,9 +24,18 @@ LOGIN_MESSAGE = (
 FAILED_MESSAGE = "Some lists were not updated. See SpotifyExport.log in Library/Logs."
 
 
-def show_notification(message):
-    script = f'display notification "{message}" with title "Spotify Export"'
-    subprocess.run(["/usr/bin/osascript", "-e", script], check=False, timeout=30)
+def show_alert(message):
+    """Open a window that stays until OK is clicked, or for 3 days.
+
+    A normal notification is easy to miss, because Focus modes hide it.
+    """
+    script = (
+        "on run argv\n"
+        'display alert "Spotify Export" message (item 1 of argv) '
+        f"giving up after {ALERT_SECONDS}\n"
+        "end run"
+    )
+    subprocess.run(["/usr/bin/osascript", "-e", script, message], check=False)
 
 
 def unattended_update():
@@ -39,7 +50,7 @@ def try_once(update):
         return update_lists.FAILED
 
 
-def run(update=unattended_update, wait=time.sleep, notify=show_notification):
+def run(update=unattended_update, wait=time.sleep, notify=show_alert):
     for attempt in range(ATTEMPTS):
         if attempt:
             wait(WAIT_SECONDS)

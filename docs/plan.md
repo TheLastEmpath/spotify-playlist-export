@@ -19,7 +19,7 @@ Finish and check each phase before starting the next.
 |---|---|
 | Where automation runs | The owner's Mac, Fridays at 9:00 AM, using launchd. No AI tokens are used |
 | Later | Possibly add every playlist to the same weekly run |
-| When songs change | Update the file. Notify only when a run fails |
+| When songs change | Update the file. Show an alert window only when a run fails |
 | When a song leaves the playlist | Delete its row, even if marked. Backups keep the old version |
 | Safety | Failproof: a bad run must never damage an existing file |
 | Formats | One running CSV per playlist. PDFs are made only on request |

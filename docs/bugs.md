@@ -10,7 +10,7 @@ updated: 2026-12-27T16:05
 
 ## Medium
 
-- **The login expires after 6 months.** From Spotify's announcement. A person must approve again. Handled in 0.3.0: the run stops safely and shows a notification. Tested with fake data only.
+- **The login expires after 6 months.** From Spotify's announcement. A person must approve again. Handled in 0.3.0: the run stops safely and opens an alert window. Tested with fake data only.
 - **A playlist owned by someone else may not be readable.** Untested. Spotify's pages disagree on this. Fix: try it live, then use a collaborator invite if needed.
 - **Fixed in 0.2.0: an existing CSV could not be updated.** `update_lists.py` merges instead.
 - **Editing a list while it updates can lose one side's changes.** Found in the code. Fix: close the CSV first. A backup is kept either way when the list changes.
@@ -19,6 +19,8 @@ updated: 2026-12-27T16:05
 - **Marks saved from Excel have not been tried yet.** Untested. Excel can change titles that look like numbers or dates, which would lose that song's mark. Fix: mark a song in Excel, save, update, and check it.
 
 - **A new Python version can bring back the Documents permission prompt.** Seen in testing: the first scheduled run waited until it was allowed. Fix: after reinstalling, trigger one run and click Allow.
+
+- **Fixed in 0.3.1: failure notifications could be hidden.** Seen in testing: macOS muted the test notification. An alert window is used instead.
 
 ## Low
 

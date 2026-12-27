@@ -1,5 +1,9 @@
 # What's new
 
+## 0.3.1
+
+- Problems now open a window that stays until you click OK, even in Do Not Disturb.
+
 ## 0.3.0
 
 - Lists can update themselves every Friday at 9:00 AM.

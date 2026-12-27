@@ -29,7 +29,7 @@ songs.csv
 |---|---|
 | `update_lists.py` | Updates every playlist in `playlists.toml` |
 | `schedule_job.py` | Turns the Friday run on or off |
-| `scheduled_update.py` | The Friday run: no browser, retries, notifies on failure |
+| `scheduled_update.py` | The Friday run: no browser, retries, opens a window on failure |
 | `checklist.py` | Merges new songs into a list and keeps your marks |
 | `playlist_export.py` | Logs in, reads a playlist, and saves files safely |
 | `playlists.toml` | Your playlist names and links. Never committed |
@@ -60,11 +60,11 @@ playlists.toml ----> for each playlist:
 ### The Friday run
 
 ```
-Friday 9:00 AM ----> saved login still good? ----> no: notify, stop
+Friday 9:00 AM ----> saved login still good? ----> no: open a window, stop
                           |
                          yes
                           v
-                 update every list ----> failed? retry 3 times, then notify
+                 update every list ----> failed? retry 3 times, then open a window
                           |
                           v
                  write to the log, stay quiet

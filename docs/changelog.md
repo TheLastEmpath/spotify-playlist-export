@@ -4,6 +4,11 @@ updated: 2026-12-27T16:05
 ---
 # Developer changelog
 
+## 0.3.1 (2026-12-27)
+
+- Replaced the failure notification with an alert window. macOS had muted the notification, so it never popped up.
+- Tests: 55 pass. The window was seen on screen when started through launchd.
+
 ## 0.3.0 (2026-12-27)
 
 - Added `schedule_job.py` (turns the macOS launchd job on or off) and `scheduled_update.py` (the unattended run).

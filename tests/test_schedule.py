@@ -88,6 +88,16 @@ def test_a_crash_still_notifies():
     assert len(notes) == 1
 
 
+def test_alert_is_a_window_that_waits(monkeypatch):
+    calls = []
+    monkeypatch.setattr(
+        scheduled_update.subprocess, "run", lambda command, **kw: calls.append(command)
+    )
+    scheduled_update.show_alert('A "quoted" problem')
+    assert "display alert" in calls[0][2]
+    assert calls[0][-1] == 'A "quoted" problem'
+
+
 def test_job_runs_friday_at_nine():
     job = schedule_job.build_job()
     assert job["StartCalendarInterval"] == {"Weekday": 5, "Hour": 9, "Minute": 0}

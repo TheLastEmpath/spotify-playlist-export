@@ -41,7 +41,7 @@ This updates every playlist in `playlists.toml` on Fridays at 9:00 AM. If the Ma
 
 The first run asks to let Python use the Documents folder. Click **Allow**.
 
-You only get a notification if something goes wrong. The log is `~/Library/Logs/SpotifyExport.log`.
+If something goes wrong, a small window opens and stays until you click OK. Otherwise it is silent. The log is `~/Library/Logs/SpotifyExport.log`.
 
 About every 6 months Spotify needs your approval again. Delete `.cache`, run `uv run update_lists.py`, and approve it in the browser.
 
