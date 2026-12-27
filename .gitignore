@@ -9,3 +9,4 @@ __pycache__/
 .coverage
 .obsidian/
 .DS_Store
+*.pdf
