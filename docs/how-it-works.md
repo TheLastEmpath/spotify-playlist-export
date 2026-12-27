@@ -1,6 +1,6 @@
 ---
 created: 2026-12-27T13:22
-updated: 2026-12-27T13:22
+updated: 2026-12-27T16:05
 ---
 # How it works
 
@@ -27,11 +27,33 @@ songs.csv
 
 | File | What it does |
 |---|---|
-| `playlist_export.py` | The whole tool |
+| `update_lists.py` | Updates every playlist in `playlists.toml` |
+| `checklist.py` | Merges new songs into a list and keeps your marks |
+| `playlist_export.py` | Logs in, reads a playlist, and saves files safely |
+| `playlists.toml` | Your playlist names and links. Never committed |
+| `Song_Lists/` | The finished lists and their backups. Never committed |
 | `.env` | The Spotify app's ID and secret. Never committed |
 | `.cache` | The saved Spotify login. Never committed |
 | `tests/` | Checks the tool with fake playlists, no internet needed |
 | `pyproject.toml`, `uv.lock` | The exact packages to install |
+
+### Updating a list
+
+```
+playlists.toml ----> for each playlist:
+                          |
+                          v
+                 get the current songs
+                          |
+                          v
+                 compare with the CSV ----> no changes? leave it alone
+                          |
+                          v
+                 copy the old CSV to backups
+                          |
+                          v
+                 save: new songs added, old rows deleted, marks kept
+```
 
 ### Rebuild from scratch
 
@@ -39,7 +61,8 @@ songs.csv
 2. Create an app in the Spotify developer dashboard. The owner needs Premium.
 3. Set its redirect URI to `http://127.0.0.1:8080/callback`.
 4. Put the Client ID and Client Secret in `.env`.
-5. Run `uv sync`, then the command in the [README](../README.md).
+5. Copy `playlists.example.toml` to `playlists.toml` and add your links.
+6. Run `uv sync`, then the command in the [README](../README.md).
 
 ## Advanced view
 
@@ -66,5 +89,8 @@ A refresh token expires 6 months after approval. Using it does not extend it. Af
 - The number of entries received must equal the total Spotify reports.
 - Zero songs counts as a failure.
 - Songs go to a temporary file first, which is moved into place in one step.
-- An existing CSV is never overwritten.
+- `playlist_export.py` never overwrites an existing CSV.
+- `update_lists.py` backs up a list before changing it, and keeps the last 10 backups.
+- A CSV it cannot read is left alone.
+- A mark matches on artist, song and album. If only the album changed, artist and song are enough.
 - Any failure exits with a non-zero code, so a scheduler can notice it.

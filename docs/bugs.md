@@ -1,6 +1,6 @@
 ---
 created: 2026-12-27T13:22
-updated: 2026-12-27T15:38
+updated: 2026-12-27T16:05
 ---
 # Known bugs and risks
 
@@ -12,7 +12,8 @@ updated: 2026-12-27T15:38
 
 - **The login expires after 6 months.** From Spotify's announcement. The tool explains it, but a person must approve again. Fix: a clear alert in phase 5.
 - **A playlist owned by someone else may not be readable.** Untested. Spotify's pages disagree on this. Fix: try it live, then use a collaborator invite if needed.
-- **An existing CSV cannot be updated yet.** Found in the code, and deliberate: overwriting would erase "Got it?" marks. Fix: the phase 4 merge.
+- **Fixed in 0.2.0: an existing CSV could not be updated.** `update_lists.py` merges instead.
+- **Editing a list while it updates can lose one side's changes.** Found in the code. Fix: close the CSV first. A backup is kept either way when the list changes.
 
 ## Low
 

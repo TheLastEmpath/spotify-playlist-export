@@ -1,8 +1,16 @@
 ---
 created: 2026-12-27T13:22
-updated: 2026-12-27T15:38
+updated: 2026-12-27T16:05
 ---
 # Developer changelog
+
+## 0.2.0 (2026-12-27)
+
+- Added `update_lists.py` (all playlists in `playlists.toml`) and `checklist.py` (merging).
+- A mark follows a song if Spotify renames its album. Unchanged lists are not rewritten.
+- One failing playlist does not stop the others, but the exit code is still 1.
+- Split `replace_file` out of `write_csv`, so both commands save the same safe way.
+- Tests: 38 pass, 98% coverage. Live run on two playlists: 192 and 160 songs, and a second run found no changes.
 
 ## 0.1.0 (2026-12-27)
 

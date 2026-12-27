@@ -1,0 +1,4 @@
+# Copy this file to playlists.toml and put your own links in it.
+# The name on the left becomes the file name in Song_Lists.
+[playlists]
+My_Playlist = "PLAYLIST_LINK"

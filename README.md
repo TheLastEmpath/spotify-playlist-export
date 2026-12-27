@@ -18,18 +18,33 @@ Never share or commit `.env` or `.cache`. Together they give access to the Spoti
 
 ## Usage
 
+### Update all your playlists
+
+1. Copy `playlists.example.toml` to `playlists.toml` and add a name and link for each playlist.
+2. Run:
+
+```bash
+uv run update_lists.py
+```
+
+Each playlist becomes a file in `Song_Lists`. Run it again any time: new songs are added, songs no longer on the playlist are deleted, and your "Got it?" marks stay. The last 10 versions of each list are kept in `Song_Lists/backups`.
+
+Close the CSV before updating. If it is open in another app, saving there can undo the update.
+
+### Export one playlist once
+
 ```bash
 uv run playlist_export.py "PLAYLIST_LINK" songs.csv
 ```
 
 Keep the quotes, because the link contains `?`. The first run opens the browser so you can approve access.
 
-It will not overwrite an existing CSV, so your "Got it?" marks are safe.
+This command will not overwrite an existing CSV, so your "Got it?" marks are safe.
 
 ## Tests
 
 ```bash
-uv run pytest --cov=playlist_export
+uv run pytest --cov=playlist_export --cov=checklist --cov=update_lists
 ```
 
 ## More
