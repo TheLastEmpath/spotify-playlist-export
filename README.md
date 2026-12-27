@@ -1,0 +1,44 @@
+# Spotify Playlist Export
+
+Give it a Spotify playlist link and get back a sorted CSV checklist of every song: artist, song, album, and an empty "Got it?" column.
+
+It exports names only. It does not download audio.
+
+**Status:** working. Two live playlists have been exported and checked.
+
+## Setup
+
+You need [uv](https://docs.astral.sh/uv/) and an app in the [Spotify developer dashboard](https://developer.spotify.com/dashboard). The account that owns the app needs Spotify Premium.
+
+1. In the dashboard, add this exact redirect URI to the app: `http://127.0.0.1:8080/callback`
+2. Copy `.env.example` to `.env` and type in the Client ID and Client Secret.
+3. Run `uv sync`.
+
+Never share or commit `.env` or `.cache`. Together they give access to the Spotify login.
+
+## Usage
+
+```bash
+uv run playlist_export.py "PLAYLIST_LINK" songs.csv
+```
+
+Keep the quotes, because the link contains `?`. The first run opens the browser so you can approve access.
+
+It will not overwrite an existing CSV, so your "Got it?" marks are safe.
+
+## Tests
+
+```bash
+uv run pytest --cov=playlist_export
+```
+
+## More
+
+- [How it works](docs/how-it-works.md)
+- [Plan](docs/plan.md)
+- [Known bugs and risks](docs/bugs.md)
+- [What's new](CHANGELOG.md)
+
+## License
+
+All rights reserved. See [LICENSE](LICENSE). Third-party packages keep their own licenses, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

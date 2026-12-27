@@ -1,0 +1,11 @@
+.env
+.cache*
+*_secret.py
+*.csv
+*.tmp
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+.obsidian/
+.DS_Store

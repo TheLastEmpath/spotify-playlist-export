@@ -1,0 +1,70 @@
+---
+created: 2026-12-27T13:22
+updated: 2026-12-27T13:22
+---
+# How it works
+
+## Simple view
+
+```
+playlist link
+     |
+     v
+log in to Spotify ----> browser approval (first run only)
+     |
+     v
+get songs, 50 at a time ----> repeat until no pages are left
+     |
+     v
+check the count ----> wrong count? stop, save nothing
+     |
+     v
+drop duplicates, sort by artist
+     |
+     v
+songs.csv
+```
+
+| File | What it does |
+|---|---|
+| `playlist_export.py` | The whole tool |
+| `.env` | The Spotify app's ID and secret. Never committed |
+| `.cache` | The saved Spotify login. Never committed |
+| `tests/` | Checks the tool with fake playlists, no internet needed |
+| `pyproject.toml`, `uv.lock` | The exact packages to install |
+
+### Rebuild from scratch
+
+1. Install `uv`. It installs Python 3.12 or newer if needed.
+2. Create an app in the Spotify developer dashboard. The owner needs Premium.
+3. Set its redirect URI to `http://127.0.0.1:8080/callback`.
+4. Put the Client ID and Client Secret in `.env`.
+5. Run `uv sync`, then the command in the [README](../README.md).
+
+## Advanced view
+
+### Login
+
+1. The browser opens Spotify's own page, so the tool never sees the password.
+2. After approval, Spotify sends a one-time code to port 8080 on the same computer.
+3. The `spotipy` package swaps the code for an access token (a short-lived pass) and a refresh token (used to get new passes).
+4. Both are saved in `.cache`, which only the current user can read.
+
+The tool asks for read access only: `playlist-read-private` and `playlist-read-collaborative`.
+
+A refresh token expires 6 months after approval. Using it does not extend it. After that, Spotify answers `invalid_grant` and the browser approval is needed again. See [Spotify's announcement](https://developer.spotify.com/blog/2026-06-18-refresh-token-expiration).
+
+### Reading songs
+
+- `spotipy` 2.26 or newer is required. It uses Spotify's current `/playlists/{id}/items` address.
+- Each entry keeps its song under `item`. Before February 2026 this was `track`.
+- Entries with no artist are skipped: removed songs and podcast episodes.
+- Two songs are duplicates only if first artist, song and album all match exactly.
+
+### Protecting the file
+
+- The number of entries received must equal the total Spotify reports.
+- Zero songs counts as a failure.
+- Songs go to a temporary file first, which is moved into place in one step.
+- An existing CSV is never overwritten.
+- Any failure exits with a non-zero code, so a scheduler can notice it.

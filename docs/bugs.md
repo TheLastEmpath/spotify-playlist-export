@@ -1,0 +1,25 @@
+---
+created: 2026-12-27T13:22
+updated: 2026-12-27T15:38
+---
+# Known bugs and risks
+
+## High
+
+- **Fixed in 0.1.0: never run against live Spotify.** The first live export worked on 2026-12-27.
+
+## Medium
+
+- **The login expires after 6 months.** From Spotify's announcement. The tool explains it, but a person must approve again. Fix: a clear alert in phase 5.
+- **A playlist owned by someone else may not be readable.** Untested. Spotify's pages disagree on this. Fix: try it live, then use a collaborator invite if needed.
+- **An existing CSV cannot be updated yet.** Found in the code, and deliberate: overwriting would erase "Got it?" marks. Fix: the phase 4 merge.
+
+## Low
+
+- **The same song on two albums appears twice.** Seen in testing: 2 songs in the second live run. Fix: compare artist and song only, if this turns out to be annoying.
+- **Only the first artist is listed.** Found in the code. Fix: join all artist names.
+- **Login fails if another program is using port 8080.** Found in the code. Fix: close that program, or change the port here and in the dashboard.
+
+## Before going public
+
+- Scan the full git history for names, links and secrets.

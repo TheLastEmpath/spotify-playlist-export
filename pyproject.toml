@@ -1,0 +1,21 @@
+[project]
+name = "spotify-playlist-export"
+version = "0.1.0"
+description = "Export a Spotify playlist to a sorted CSV checklist"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "spotipy>=2.26",
+    "python-dotenv>=1.2",
+    "requests>=2.32",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-cov>=6"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
