@@ -1,5 +1,10 @@
 # What's new
 
+## 0.3.0
+
+- Lists can update themselves every Friday at 9:00 AM.
+- You get a notification only if something needs your attention.
+
 ## 0.2.0
 
 - One command updates all your playlists.

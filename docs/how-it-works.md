@@ -28,6 +28,8 @@ songs.csv
 | File | What it does |
 |---|---|
 | `update_lists.py` | Updates every playlist in `playlists.toml` |
+| `schedule_job.py` | Turns the Friday run on or off |
+| `scheduled_update.py` | The Friday run: no browser, retries, notifies on failure |
 | `checklist.py` | Merges new songs into a list and keeps your marks |
 | `playlist_export.py` | Logs in, reads a playlist, and saves files safely |
 | `playlists.toml` | Your playlist names and links. Never committed |
@@ -55,6 +57,19 @@ playlists.toml ----> for each playlist:
                  save: new songs added, old rows deleted, marks kept
 ```
 
+### The Friday run
+
+```
+Friday 9:00 AM ----> saved login still good? ----> no: notify, stop
+                          |
+                         yes
+                          v
+                 update every list ----> failed? retry 3 times, then notify
+                          |
+                          v
+                 write to the log, stay quiet
+```
+
 ### Rebuild from scratch
 
 1. Install `uv`. It installs Python 3.12 or newer if needed.
@@ -62,7 +77,8 @@ playlists.toml ----> for each playlist:
 3. Set its redirect URI to `http://127.0.0.1:8080/callback`.
 4. Put the Client ID and Client Secret in `.env`.
 5. Copy `playlists.example.toml` to `playlists.toml` and add your links.
-6. Run `uv sync`, then the command in the [README](../README.md).
+6. Run `uv sync`, then the commands in the [README](../README.md).
+7. Optional: run `uv run schedule_job.py on`.
 
 ## Advanced view
 

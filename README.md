@@ -31,6 +31,20 @@ Each playlist becomes a file in `Song_Lists`. Run it again any time: new songs a
 
 In Excel, save as **CSV UTF-8**, not as an Excel workbook. Close the CSV before updating. If it is open in another app, saving there can undo the update.
 
+### Update every Friday automatically (Mac)
+
+```bash
+uv run schedule_job.py on
+```
+
+This updates every playlist in `playlists.toml` on Fridays at 9:00 AM. If the Mac is asleep then, it runs when the Mac wakes. If the Mac is shut down, it waits for the next Friday. Use `off` to stop it.
+
+The first run asks to let Python use the Documents folder. Click **Allow**.
+
+You only get a notification if something goes wrong. The log is `~/Library/Logs/SpotifyExport.log`.
+
+About every 6 months Spotify needs your approval again. Delete `.cache`, run `uv run update_lists.py`, and approve it in the browser.
+
 ### Export one playlist once
 
 ```bash
@@ -44,7 +58,7 @@ This command will not overwrite an existing CSV, so your "Got it?" marks are saf
 ## Tests
 
 ```bash
-uv run pytest --cov=playlist_export --cov=checklist --cov=update_lists
+uv run pytest --cov=playlist_export --cov=checklist --cov=update_lists --cov=scheduled_update --cov=schedule_job
 ```
 
 ## More

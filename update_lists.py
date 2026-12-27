@@ -23,6 +23,7 @@ from checklist import update_list
 
 CONFIG = PROJECT_DIR / "playlists.toml"
 LISTS_DIR = PROJECT_DIR / "Song_Lists"
+OK, FAILED, LOGIN_NEEDED = 0, 1, 3
 SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9 _-]*")
 
 
@@ -83,15 +84,29 @@ def update_one(client, name, link, lists_dir):
     return False
 
 
-def main(config=CONFIG, lists_dir=LISTS_DIR):
+def has_saved_login(client):
+    """Check the saved login, refreshing it if needed, without a browser."""
+    auth = client.auth_manager
+    try:
+        return bool(auth.validate_token(auth.cache_handler.get_cached_token()))
+    except SpotifyOauthError as error:
+        if error.error == "invalid_grant":  # the 6-month login has expired
+            return False
+        raise
+
+
+def main(config=CONFIG, lists_dir=LISTS_DIR, unattended=False):
     try:
         playlists = read_playlists(config)
         client = connect()
-    except (ExportError, SpotifyOauthError, OSError) as error:
+        if unattended and not has_saved_login(client):
+            print("Spotify needs your approval again.", file=sys.stderr)
+            return LOGIN_NEEDED
+    except (ExportError, SpotifyOauthError, requests.RequestException, OSError) as error:
         print(error, file=sys.stderr)
-        return 1
+        return FAILED
     results = [update_one(client, *item, lists_dir) for item in playlists.items()]
-    return 0 if all(results) else 1
+    return OK if all(results) else FAILED
 
 
 if __name__ == "__main__":

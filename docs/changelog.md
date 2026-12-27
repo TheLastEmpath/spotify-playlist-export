@@ -4,6 +4,14 @@ updated: 2026-12-27T16:05
 ---
 # Developer changelog
 
+## 0.3.0 (2026-12-27)
+
+- Added `schedule_job.py` (turns the macOS launchd job on or off) and `scheduled_update.py` (the unattended run).
+- An unattended run checks the saved login first and never opens a browser.
+- Failures are retried 3 times, 5 minutes apart. An expired login is not retried.
+- Exit codes: 0 updated, 1 failed, 3 needs approval.
+- Tests: 54 pass, 92% coverage. Two live runs through launchd succeeded. The Friday trigger itself has not fired yet.
+
 ## 0.2.0 (2026-12-27)
 
 - Added `update_lists.py` (all playlists in `playlists.toml`) and `checklist.py` (merging).
