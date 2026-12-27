@@ -71,7 +71,7 @@ def update_one(client, name, link, lists_dir):
         songs, _ = build_checklist(entries)
         unavailable = count_unavailable(entries)
         lists_dir.mkdir(exist_ok=True)
-        path = lists_dir / f"{name}.csv"
+        path = lists_dir / f"{name}.xlsx"
         print(describe(name, update_list(songs, path, keep_missing=unavailable > 0)))
         if unavailable:
             print(f"  Unavailable on Spotify: {unavailable}, so nothing was deleted.")

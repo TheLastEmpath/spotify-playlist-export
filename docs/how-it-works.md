@@ -22,7 +22,7 @@ check the count ----> wrong count? stop, save nothing
 drop duplicates, sort by artist
      |
      v
-songs.csv
+save the list
 ```
 
 | File | What it does |
@@ -31,6 +31,7 @@ songs.csv
 | `schedule_job.py` | Turns the Friday run on or off |
 | `scheduled_update.py` | The Friday run: no browser, retries, opens a window on failure |
 | `checklist.py` | Merges new songs into a list and keeps your marks |
+| `workbook.py` | Reads and writes the Excel files, keeping your formatting |
 | `playlist_export.py` | Logs in, reads a playlist, and saves files safely |
 | `playlists.toml` | Your playlist names and links. Never committed |
 | `Song_Lists/` | The finished lists and their backups. Never committed |
@@ -48,10 +49,10 @@ playlists.toml ----> for each playlist:
                  get the current songs
                           |
                           v
-                 compare with the CSV ----> no changes? leave it alone
+                 compare with the Excel list ----> no changes? leave it alone
                           |
                           v
-                 copy the old CSV to backups
+                 copy the old list to backups
                           |
                           v
                  save: new songs added, old rows deleted, marks kept
@@ -108,6 +109,6 @@ A refresh token expires 6 months after approval. Using it does not extend it. Af
 - `playlist_export.py` never overwrites an existing CSV.
 - `update_lists.py` backs up a list before changing it, and keeps the last 10 backups.
 - If Spotify lists a song but gives no details for it, new songs are still added but nothing is deleted that time.
-- A CSV it cannot read is left alone.
+- A list it cannot read, or that is open in Excel, is left alone.
 - A mark matches on artist, song and album. If only the album changed, artist and song are enough.
 - Any failure exits with a non-zero code, so a scheduler can notice it.

@@ -1,5 +1,11 @@
 # What's new
 
+## 0.4.0
+
+- Lists are now Excel files, so column widths, colors and marks are all kept.
+- The header stays in view, and columns start wide enough to read.
+- A list that is open in Excel is left alone until you close it.
+
 ## 0.3.1
 
 - Problems now open a window that stays until you click OK, even in Do Not Disturb.

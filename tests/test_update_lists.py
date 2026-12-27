@@ -1,12 +1,13 @@
-import csv
-
+import openpyxl
 import pytest
 import spotipy
+from openpyxl.styles import PatternFill
+from openpyxl.worksheet.table import Table
 
 import checklist
 import playlist_export as app
 import update_lists
-from test_playlist_export import EPISODE, REMOVED, FakeSpotify, read_rows, song
+from test_playlist_export import EPISODE, REMOVED, FakeSpotify, song
 
 HEADER = list(app.HEADER)
 A = app.Song("Alpha", "One", "Album")
@@ -15,17 +16,24 @@ C = app.Song("Gamma", "Three", "Album")
 
 
 def write_rows(path, *rows):
-    with open(path, "w", newline="", encoding="utf-8-sig") as file:
-        csv.writer(file).writerows(rows)
+    book = openpyxl.Workbook()
+    for row in rows:
+        book.active.append(row)
+    book.save(path)
+
+
+def read_rows(path):
+    sheet = openpyxl.load_workbook(path).worksheets[0]
+    return [[value or "" for value in row] for row in sheet.iter_rows(values_only=True)]
 
 
 @pytest.fixture
 def path(tmp_path):
-    return tmp_path / "List.csv"
+    return tmp_path / "List.xlsx"
 
 
 def backups(path):
-    return sorted((path.parent / "backups").glob("*.csv"))
+    return sorted((path.parent / "backups").glob("*.xlsx"))
 
 
 def test_first_update_creates_the_list(path):
@@ -92,17 +100,72 @@ def test_blank_rows_and_missing_mark_cells_are_fine(path):
     assert read_rows(path) == [HEADER, [*A, ""], [*B, ""]]
 
 
-@pytest.mark.parametrize(
-    "content",
-    [b"", b"Song;Artist\r\nx;y\r\n", "Artist,Song,Album\r\nM\u00f6we,b,c".encode("cp1252"),
-     b"Artist,Song,Album,Got it?\r\nonly artist\r\n"],
-    ids=["empty", "wrong columns", "wrong encoding", "broken row"],
-)
-def test_unreadable_list_is_left_alone(path, content):
-    path.write_bytes(content)
-    with pytest.raises(app.ExportError, match="List.csv"):
+def test_damaged_file_is_left_alone(path):
+    path.write_bytes(b"not a workbook")
+    with pytest.raises(app.ExportError, match="List.xlsx"):
         checklist.update_list([A], path)
-    assert path.read_bytes() == content
+    assert path.read_bytes() == b"not a workbook"
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [[["Song", "Artist"], ["x", "y"]], [HEADER, ["only artist"]]],
+    ids=["wrong columns", "broken row"],
+)
+def test_unexpected_layout_is_left_alone(path, rows):
+    write_rows(path, *rows)
+    before = path.read_bytes()
+    with pytest.raises(app.ExportError, match="List.xlsx"):
+        checklist.update_list([A], path)
+    assert path.read_bytes() == before
+
+
+def test_list_open_in_excel_is_left_alone(path):
+    write_rows(path, HEADER, [*A, "yes"])
+    before = path.read_bytes()
+    (path.parent / "~$List.xlsx").write_bytes(b"")
+    with pytest.raises(app.ExportError, match="Close it"):
+        checklist.update_list([B], path)
+    assert path.read_bytes() == before
+
+
+def test_formatting_survives_an_update(path):
+    checklist.update_list([B, C], path)
+    book = openpyxl.load_workbook(path)
+    sheet = book.active
+    sheet.column_dimensions["B"].width = 77
+    sheet["A2"].fill = PatternFill("solid", fgColor="FFFF00")  # Beta's row
+    sheet["D2"] = "yes"
+    book.create_sheet("My notes")["A1"] = "keep me"
+    book.save(path)
+
+    checklist.update_list([A, B], path)  # Beta moves down to row 3
+
+    book = openpyxl.load_workbook(path)
+    sheet = book.worksheets[0]
+    assert sheet.column_dimensions["B"].width == 77
+    assert [sheet[f"A{n}"].fill.fgColor.rgb for n in (2, 3)] == ["00000000", "00FFFF00"]
+    assert sheet["D3"].value == "yes"
+    assert sheet.auto_filter.ref == "A1:D3"
+    assert book["My notes"]["A1"].value == "keep me"
+
+
+def test_excel_table_grows_with_the_list(path):
+    write_rows(path, HEADER, [*A, "yes"])
+    book = openpyxl.load_workbook(path)
+    book.active.add_table(Table(displayName="Songs", ref="A1:D2"))
+    book.save(path)
+    checklist.update_list([A, B, C], path)
+    table = openpyxl.load_workbook(path).active.tables["Songs"]
+    assert table.ref == table.autoFilter.ref == "A1:D4"
+
+
+def test_odd_titles_stay_text(path):
+    odd = [app.Song("311", "=1+1", ""), app.Song("Band", "1979", "2/3")]
+    checklist.update_list(odd, path)
+    before = path.read_bytes()
+    assert checklist.update_list(odd, path).added == ()
+    assert path.read_bytes() == before
 
 
 def test_nothing_is_deleted_while_songs_are_unavailable(path):
@@ -178,7 +241,7 @@ def test_one_failure_does_not_stop_the_others(tmp_path, config, monkeypatch, cap
     output = capsys.readouterr()
     assert "First" in output.err
     assert "+ One - by Alpha" in output.out
-    assert [p.name for p in lists.iterdir()] == ["Second.csv"]
+    assert [p.name for p in lists.iterdir()] == ["Second.xlsx"]
 
 
 def test_all_good_returns_zero(tmp_path, config, monkeypatch, capsys):
@@ -205,7 +268,7 @@ def test_login_problem_is_explained(tmp_path, config, monkeypatch, capsys):
     ids=["unavailable song", "podcast episode"],
 )
 def test_only_unavailable_songs_block_deleting(tmp_path, capsys, entry, rows_left, message):
-    path = tmp_path / "List.csv"
+    path = tmp_path / "List.xlsx"
     write_rows(path, HEADER, [*A, "yes"], [*B, "yes"])
     client = FakeSpotify([song("Alpha", "One"), entry])
     assert update_lists.update_one(client, "List", "link", tmp_path)

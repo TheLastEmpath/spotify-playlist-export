@@ -21,7 +21,10 @@ LOGIN_MESSAGE = (
     "Spotify needs your approval again. Delete .cache in the project folder, "
     "then run update_lists.py."
 )
-FAILED_MESSAGE = "Some lists were not updated. See SpotifyExport.log in Library/Logs."
+FAILED_MESSAGE = (
+    "Some lists were not updated. If one is open in Excel, close it and run "
+    "update_lists.py. Details are in Library/Logs/SpotifyExport.log."
+)
 
 
 def show_alert(message):

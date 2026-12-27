@@ -2,6 +2,7 @@
 .cache*
 *_secret.py
 *.csv
+*.xlsx
 *.tmp
 .venv/
 __pycache__/

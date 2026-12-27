@@ -49,7 +49,7 @@ def test_unattended_run_never_opens_the_browser(tmp_path, config, monkeypatch, c
     monkeypatch.setattr(update_lists, "connect", lambda: client)
     lists = tmp_path / "lists"
     assert update_lists.main(config, lists, unattended=True) == code
-    assert (lists / "Playlist_A.csv").exists() == (code == update_lists.OK)
+    assert (lists / "Playlist_A.xlsx").exists() == (code == update_lists.OK)
 
 
 def run_with(codes):

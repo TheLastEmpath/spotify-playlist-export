@@ -4,6 +4,14 @@ updated: 2026-12-27T16:05
 ---
 # Developer changelog
 
+## 0.4.0 (2026-12-27)
+
+- Running lists are now `.xlsx`, written with `openpyxl` in the new `workbook.py`. CSV cannot store column widths.
+- Updates edit the existing workbook. Cell styles move with their song, and filters and tables are resized.
+- A workbook with an Excel `~$` lock file beside it is not touched.
+- `playlist_export.py` still writes a one-time CSV.
+- Tests: 58 pass, 94% coverage. A live update on a copy kept a custom width, color and mark.
+
 ## 0.3.1 (2026-12-27)
 
 - Replaced the failure notification with an alert window. macOS had muted the notification, so it never popped up.

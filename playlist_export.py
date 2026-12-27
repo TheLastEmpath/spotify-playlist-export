@@ -133,15 +133,15 @@ def check_output(path):
         raise ExportError(f"The folder {path.parent} does not exist.")
 
 
-def replace_file(path, rows):
-    """Write to a temporary file, then move it into place in one step.
+def replace_file(path, write):
+    """Call write(temporary path), then move the result into place in one step.
 
     If anything fails partway, the existing file is left as it was.
     """
     descriptor, temp_name = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
+    os.close(descriptor)
     try:
-        with open(descriptor, "w", newline="", encoding="utf-8-sig") as file:
-            csv.writer(file).writerows(rows)
+        write(Path(temp_name))
         os.replace(temp_name, path)
     except BaseException:
         Path(temp_name).unlink(missing_ok=True)
@@ -149,8 +149,12 @@ def replace_file(path, rows):
 
 
 def write_csv(songs, path):
+    def write(temp_path):
+        with open(temp_path, "w", newline="", encoding="utf-8-sig") as file:
+            csv.writer(file).writerows([HEADER, *((*song, "") for song in songs)])
+
     check_output(path)
-    replace_file(path, [HEADER, *((*song, "") for song in songs)])
+    replace_file(path, write)
 
 
 def export(client, link, path):

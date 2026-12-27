@@ -1,6 +1,6 @@
 # Spotify Playlist Export
 
-Give it a Spotify playlist link and get back a sorted CSV checklist of every song: artist, song, album, and an empty "Got it?" column.
+Keeps a sorted Excel checklist of every song on your Spotify playlists: artist, song, album, and a "Got it?" column for you to fill in.
 
 It exports names only. It does not download audio.
 
@@ -27,9 +27,9 @@ Never share or commit `.env` or `.cache`. Together they give access to the Spoti
 uv run update_lists.py
 ```
 
-Each playlist becomes a file in `Song_Lists`. Run it again any time: new songs are added, songs no longer on the playlist are deleted, and your "Got it?" marks stay. The last 10 versions of each list are kept in `Song_Lists/backups`.
+Each playlist becomes an Excel file in `Song_Lists`. Run it again any time: new songs are added, songs no longer on the playlist are deleted, and your "Got it?" marks, column widths and colors stay. The last 10 versions of each list are kept in `Song_Lists/backups`.
 
-In Excel, save as **CSV UTF-8**, not as an Excel workbook. Close the CSV before updating. If it is open in another app, saving there can undo the update.
+Close the list in Excel before updating. A list that is open is skipped, and you are told.
 
 ### Update every Friday automatically (Mac)
 
@@ -45,7 +45,7 @@ If something goes wrong, a small window opens and stays until you click OK. Othe
 
 About every 6 months Spotify needs your approval again. Delete `.cache`, run `uv run update_lists.py`, and approve it in the browser.
 
-### Export one playlist once
+### Export one playlist once, as a CSV
 
 ```bash
 uv run playlist_export.py "PLAYLIST_LINK" songs.csv
@@ -58,7 +58,7 @@ This command will not overwrite an existing CSV, so your "Got it?" marks are saf
 ## Tests
 
 ```bash
-uv run pytest --cov=playlist_export --cov=checklist --cov=update_lists --cov=scheduled_update --cov=schedule_job
+uv run pytest --cov=playlist_export --cov=workbook --cov=checklist --cov=update_lists --cov=scheduled_update --cov=schedule_job
 ```
 
 ## More
