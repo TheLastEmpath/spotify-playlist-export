@@ -25,6 +25,12 @@ drop duplicates, sort by artist
 save the list
 ```
 
+### What a list looks like
+
+![Example list with Artist, Song, Album and Got it? columns, sorted by artist, with some songs marked yes and one row highlighted](images/song-list.png)
+
+*Example with made-up songs, drawn from a list the tool created.*
+
 | File | What it does |
 |---|---|
 | `update_lists.py` | Updates every playlist in `playlists.toml` |

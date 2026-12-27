@@ -2,6 +2,10 @@
 
 Keeps a sorted Excel checklist of every song on your Spotify playlists: artist, song, album, and a "Got it?" column for you to fill in.
 
+![Example list with Artist, Song, Album and Got it? columns, sorted by artist, with some songs marked yes and one row highlighted](docs/images/song-list.png)
+
+*Example with made-up songs. Your marks, colors and column widths are kept when the list updates.*
+
 It exports names only. It does not download audio.
 
 **Status:** working. Two live playlists have been exported and checked.
