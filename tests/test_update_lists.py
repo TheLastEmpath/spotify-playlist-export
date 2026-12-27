@@ -6,7 +6,7 @@ import spotipy
 import checklist
 import playlist_export as app
 import update_lists
-from test_playlist_export import FakeSpotify, read_rows, song
+from test_playlist_export import EPISODE, REMOVED, FakeSpotify, read_rows, song
 
 HEADER = list(app.HEADER)
 A = app.Song("Alpha", "One", "Album")
@@ -105,6 +105,26 @@ def test_unreadable_list_is_left_alone(path, content):
     assert path.read_bytes() == content
 
 
+def test_nothing_is_deleted_while_songs_are_unavailable(path):
+    write_rows(path, HEADER, [*A, "yes"], [*B, "yes"])
+    result = checklist.update_list([A, C], path, keep_missing=True)
+    assert (result.added, result.removed) == ((C,), ())
+    assert read_rows(path) == [HEADER, [*A, "yes"], [*B, "yes"], [*C, ""]]
+
+
+def test_mark_moves_to_the_unmarked_copy_that_stays(path):
+    other = A._replace(album="Hits")
+    write_rows(path, HEADER, [*A, "yes"], [*other, ""])
+    checklist.update_list([other], path)
+    assert read_rows(path) == [HEADER, [*other, "yes"]]
+
+
+def test_blank_copy_does_not_hide_a_mark(path):
+    write_rows(path, HEADER, [*A, "yes"], [*A._replace(album="Hits"), ""])
+    checklist.update_list([A._replace(album="New")], path)
+    assert read_rows(path)[1][3] == "yes"
+
+
 @pytest.fixture
 def config(tmp_path):
     file = tmp_path / "playlists.toml"
@@ -177,3 +197,17 @@ def test_login_problem_is_explained(tmp_path, config, monkeypatch, capsys):
     monkeypatch.setattr(update_lists, "connect", fail)
     assert update_lists.main(config, tmp_path / "lists") == 1
     assert ".env" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "entry, rows_left, message",
+    [(REMOVED, 2, "nothing was deleted"), (EPISODE, 1, "1 removed")],
+    ids=["unavailable song", "podcast episode"],
+)
+def test_only_unavailable_songs_block_deleting(tmp_path, capsys, entry, rows_left, message):
+    path = tmp_path / "List.csv"
+    write_rows(path, HEADER, [*A, "yes"], [*B, "yes"])
+    client = FakeSpotify([song("Alpha", "One"), entry])
+    assert update_lists.update_one(client, "List", "link", tmp_path)
+    assert len(read_rows(path)) - 1 == rows_left
+    assert message in capsys.readouterr().out

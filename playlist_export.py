@@ -96,6 +96,11 @@ def to_song(entry):
     )
 
 
+def count_unavailable(entries):
+    """Count entries Spotify lists but gives no details for."""
+    return sum(1 for entry in entries if not entry.get("item"))
+
+
 def sort_key(song):
     return tuple(field.casefold() for field in song)
 

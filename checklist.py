@@ -21,7 +21,7 @@ def read_list(path):
     """Return (header, {song: the user's columns}) from an existing checklist."""
     try:
         with open(path, newline="", encoding="utf-8-sig") as file:
-            rows = [row for row in csv.reader(file) if any(cell.strip() for cell in row)]
+            rows = [row for row in csv.reader(file) if has_text(row)]
     except (UnicodeDecodeError, csv.Error) as error:
         raise ExportError(
             f"{path.name} could not be read, so it was left alone. "
@@ -42,15 +42,24 @@ def loose_key(song):
     return song.artist.casefold(), song.title.casefold()
 
 
+def has_text(cells):
+    return any(cell.strip() for cell in cells)
+
+
 def merge(songs, header, old):
     """Return rows for the current songs, carrying over the user's columns."""
     current = set(songs)
     # Spotify sometimes renames an album. Match those by artist and title.
-    renamed = {loose_key(s): extra for s, extra in old.items() if s not in current}
+    renamed = {
+        loose_key(song): extra
+        for song, extra in old.items()
+        if song not in current and has_text(extra)
+    }
     width = max(len(header) - SONG_COLUMNS, 0)
 
     def user_columns(song):
-        extra = old[song] if song in old else renamed.get(loose_key(song), [])
+        own = old.get(song, [])
+        extra = own if has_text(own) else renamed.get(loose_key(song), own)
         return [*extra, *[""] * (width - len(extra))]
 
     return [[*song, *user_columns(song)] for song in sorted(songs, key=sort_key)]
@@ -66,14 +75,19 @@ def back_up(path):
         old_copy.unlink()
 
 
-def update_list(songs, path):
-    """Make the checklist match the playlist. Unchanged lists are not touched."""
+def update_list(songs, path, keep_missing=False):
+    """Make the checklist match the playlist. Unchanged lists are not touched.
+
+    With keep_missing, new songs are added but no row is deleted.
+    """
     exists = path.exists()
     header, old = read_list(path) if exists else (HEADER, {})
     added = tuple(song for song in songs if song not in old)
-    removed = tuple(song for song in old if song not in set(songs))
+    missing = tuple(song for song in old if song not in set(songs))
+    removed = () if keep_missing else missing
     if added or removed:
-        rows = merge(songs, header, old)
+        kept = missing if keep_missing else ()
+        rows = merge([*songs, *kept], header, old)
         if exists:
             back_up(path)
         replace_file(path, [header, *rows])

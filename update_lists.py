@@ -16,6 +16,7 @@ from playlist_export import (
     ExportError,
     build_checklist,
     connect,
+    count_unavailable,
     fetch_entries,
 )
 from checklist import update_list
@@ -65,9 +66,14 @@ def describe(name, update):
 def update_one(client, name, link, lists_dir):
     """Update one playlist. Return True if it worked."""
     try:
-        songs, _ = build_checklist(fetch_entries(client, link))
+        entries = fetch_entries(client, link)
+        songs, _ = build_checklist(entries)
+        unavailable = count_unavailable(entries)
         lists_dir.mkdir(exist_ok=True)
-        print(describe(name, update_list(songs, lists_dir / f"{name}.csv")))
+        path = lists_dir / f"{name}.csv"
+        print(describe(name, update_list(songs, path, keep_missing=unavailable > 0)))
+        if unavailable:
+            print(f"  Unavailable on Spotify: {unavailable}, so nothing was deleted.")
         return True
     except SpotifyOauthError as error:
         reason = f"Spotify login failed: {error}. Check .env, or delete .cache and run again."

@@ -29,7 +29,7 @@ uv run update_lists.py
 
 Each playlist becomes a file in `Song_Lists`. Run it again any time: new songs are added, songs no longer on the playlist are deleted, and your "Got it?" marks stay. The last 10 versions of each list are kept in `Song_Lists/backups`.
 
-Close the CSV before updating. If it is open in another app, saving there can undo the update.
+In Excel, save as **CSV UTF-8**, not as an Excel workbook. Close the CSV before updating. If it is open in another app, saving there can undo the update.
 
 ### Export one playlist once
 
