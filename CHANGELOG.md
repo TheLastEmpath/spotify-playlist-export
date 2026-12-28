@@ -1,5 +1,9 @@
 # What's new
 
+## 0.4.1
+
+- The code is now under the MIT license, so anyone can use and change it.
+
 ## 0.4.0
 
 - Lists are now Excel files, so column widths, colors and marks are all kept.

@@ -77,4 +77,4 @@ uv run pytest --cov=playlist_export --cov=workbook --cov=checklist --cov=update_
 
 ## License
 
-All rights reserved. See [LICENSE](LICENSE). Third-party packages keep their own licenses, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE): you can use, change and share this code, as long as you keep the copyright notice. Third-party packages keep their own licenses, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

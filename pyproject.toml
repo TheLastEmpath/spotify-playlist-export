@@ -1,7 +1,8 @@
 [project]
 name = "spotify-playlist-export"
-version = "0.4.0"
-description = "Export a Spotify playlist to a sorted CSV checklist"
+version = "0.4.1"
+license = "MIT"
+description = "Keeps an Excel checklist of your Spotify playlists up to date"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

@@ -1,8 +1,12 @@
 ---
 created: 2026-12-27T13:22
-updated: 2026-12-27T16:05
+updated: 2026-12-27T22:04
 ---
 # Developer changelog
+
+## 0.4.1 (2026-12-27)
+
+- Changed the license from all rights reserved to MIT. No code changes.
 
 ## 0.4.0 (2026-12-27)
 
