@@ -31,4 +31,5 @@ updated: 2026-12-27T16:05
 
 ## Before going public
 
-- Scan the full git history for names, links and secrets.
+- **Done 2026-12-27:** scanned the full git history for names, links and secrets. None found.
+- **The rebuild steps have not been tried on a fresh copy.** Untested. Fix: follow only the rebuild card in an empty folder.

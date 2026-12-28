@@ -6,6 +6,8 @@ updated: 2026-12-27T16:05
 
 ## Simple view
 
+![Pipeline: get every song from Spotify, check that all arrived, compare with the Excel list, back up the old list, then save](diagrams/pipeline.png)
+
 ```
 playlist link
      |

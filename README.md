@@ -10,6 +10,8 @@ It exports names only. It does not download audio.
 
 **Status:** working. Two live playlists have been exported and checked.
 
+![Pipeline: get every song from Spotify, check that all arrived, compare with the Excel list, back up the old list, then save](docs/diagrams/pipeline.png)
+
 ## Setup
 
 You need [uv](https://docs.astral.sh/uv/) and an app in the [Spotify developer dashboard](https://developer.spotify.com/dashboard). The account that owns the app needs Spotify Premium.
@@ -67,6 +69,7 @@ uv run pytest --cov=playlist_export --cov=workbook --cov=checklist --cov=update_
 
 ## More
 
+- [Rebuild card](docs/rebuild-card.md): the short version
 - [How it works](docs/how-it-works.md)
 - [Plan](docs/plan.md)
 - [Known bugs and risks](docs/bugs.md)
